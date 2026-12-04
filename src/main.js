@@ -1,4 +1,4 @@
-import { createGame } from "./game.js";
+import { createGame } from "./game.js?v=3";
 
 const canvas = document.querySelector("#world");
 const ui = {

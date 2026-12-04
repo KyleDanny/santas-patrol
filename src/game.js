@@ -1,6 +1,6 @@
-import { createBattle, elfAttack, playerAttack, runAway } from "./battle.js";
-import { createElves, createSanta, drawElf, drawSanta } from "./entities.js";
-import { COLS, ROWS, TILE, drawFind, drawWorld, isBlocked, parseMap } from "./map.js";
+import { createBattle, elfAttack, playerAttack, runAway } from "./battle.js?v=3";
+import { createElves, createSanta, drawElf, drawSanta } from "./entities.js?v=3";
+import { COLS, ROWS, TILE, drawFind, drawWorld, isBlocked, parseMap } from "./map.js?v=3";
 
 const VIEW_COLS = 14;
 const VIEW_ROWS = 8;
