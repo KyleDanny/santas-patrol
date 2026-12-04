@@ -1,7 +1,7 @@
 export const SANTA_MAX_HP = 26;
 export const ELF_MAX_HP = 12;
 
-const ELF_NAMES = ["Nib", "Twig", "Soot"];
+const ELF_NAMES = ["Nipp", "Kvist", "Sot", "Puck", "Kongle", "Lerk"];
 
 export function createSanta(start) {
   return {
@@ -18,7 +18,7 @@ export function createSanta(start) {
 export function createElves(spawns) {
   return spawns.map((spawn, index) => ({
     id: index,
-    name: ELF_NAMES[index] ?? `Elf ${index + 1}`,
+    name: ELF_NAMES[index] ?? `Alv ${index + 1}`,
     x: spawn.x,
     y: spawn.y,
     hp: ELF_MAX_HP,

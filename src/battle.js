@@ -10,7 +10,7 @@ export function createBattle(elf, fromTile) {
   return {
     elf,
     fromTile,
-    log: [`${elf.name} leaps out of the snow, grinning.`],
+    log: [`${elf.name} hopper opp av snøen og gliser.`],
     phase: "choose",
     result: null,
   };
@@ -19,9 +19,9 @@ export function createBattle(elf, fromTile) {
 export function playerAttack(battle) {
   const damage = roll(5, 7);
   battle.elf.hp = Math.max(0, battle.elf.hp - damage);
-  battle.log = [`Santa throws a snowball for ${damage}.`];
+  battle.log = [`Julenissen kaster en snøball og treffer for ${damage}.`];
   if (battle.elf.hp <= 0) {
-    battle.log.push("The elf drops a present and bolts.");
+    battle.log.push("Alven slipper en pakke og stikker av.");
     battle.result = "win";
     battle.phase = "done";
     return { defeated: true };
@@ -33,9 +33,9 @@ export function playerAttack(battle) {
 export function elfAttack(battle, santa) {
   const damage = roll(3, 5);
   santa.hp = Math.max(0, santa.hp - damage);
-  battle.log = [...battle.log, `${battle.elf.name} flings a snowball for ${damage}.`];
+  battle.log = [...battle.log, `${battle.elf.name} kaster en snøball og treffer for ${damage}.`];
   if (santa.hp <= 0) {
-    battle.log.push("Santa is knocked into a drift.");
+    battle.log.push("Julenissen blir slått ned i en fonn.");
     battle.result = "lose";
     battle.phase = "done";
     return { defeated: true };
@@ -47,5 +47,5 @@ export function elfAttack(battle, santa) {
 export function runAway(battle) {
   battle.result = "run";
   battle.phase = "done";
-  battle.log = ["Santa ducks behind a pine and slips away."];
+  battle.log = ["Julenissen dukker bak en gran og smetter unna."];
 }

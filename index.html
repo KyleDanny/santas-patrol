@@ -1,19 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Santa's Patrol</title>
+    <title>Nissens patrulje</title>
     <link rel="stylesheet" href="src/styles.css" />
   </head>
   <body>
     <main class="game">
       <header class="top">
-        <p class="eyebrow">A winter night</p>
-        <h1>Santa's Patrol</h1>
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="DNT">
+            <circle cx="32" cy="32" r="30" fill="#80BFF2" />
+            <circle cx="32" cy="32" r="23" fill="#ffffff" />
+            <rect x="16" y="18" width="32" height="8" fill="#D82D20" />
+            <rect x="28" y="18" width="8" height="30" fill="#D82D20" />
+          </svg>
+          <div>
+            <p class="eyebrow">Den Norske Turistforening</p>
+            <h1>Nissens patrulje</h1>
+          </div>
+        </div>
         <p class="help">
-          Arrows or WASD to walk. Step into a naughty elf, then throw snowballs.
-          Esc runs from a fight.
+          Piltaster eller WASD følger stien. Plukk opp fakturaer og røde T-er, de frisker nissen opp.
+          Gå bort til en slem alv, og kast snøballer. Esc avslutter kampen.
         </p>
       </header>
 
@@ -22,47 +32,56 @@
           id="world"
           width="480"
           height="384"
-          aria-label="Snowy village. Santa walks the paths to find naughty elves."
+          aria-label="Snødekt DNT-sti. Julenissen går mellom hyttene for å finne slemme alver, fakturaer og røde T-er."
         ></canvas>
         <div class="hud" id="hud">
           <div class="hud-card">
-            <span class="hud-label">Presents</span>
-            <strong id="presents">0/3</strong>
+            <span class="hud-label">Pakker</span>
+            <strong id="presents">0/6</strong>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Fakturaer</span>
+            <strong id="invoices">0/3</strong>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">T-er</span>
+            <strong id="marks">0/3</strong>
           </div>
           <div class="hud-card hud-health">
-            <span class="hud-label">Santa</span>
+            <span class="hud-label">Nissen</span>
             <div class="bar" aria-hidden="true"><span id="santa-bar"></span></div>
             <span id="santa-hp">26/26</span>
           </div>
         </div>
+        <p id="note" class="note" hidden></p>
       </div>
 
       <section id="battle" class="panel" hidden>
         <div class="fighters">
           <div class="fighter">
-            <div class="fighter-name">Santa</div>
+            <div class="fighter-name">Julenissen</div>
             <div class="bar"><span id="battle-santa-bar"></span></div>
             <div class="hp-num" id="battle-santa-hp">26/26</div>
           </div>
           <div class="fighter">
-            <div class="fighter-name" id="elf-name">Elf</div>
+            <div class="fighter-name" id="elf-name">Alv</div>
             <div class="bar bar-elf"><span id="battle-elf-bar"></span></div>
             <div class="hp-num" id="battle-elf-hp">12/12</div>
           </div>
         </div>
         <p id="battle-log" class="log" aria-live="polite"></p>
         <div class="actions">
-          <button type="button" id="throw" class="btn primary">Throw snowball</button>
-          <button type="button" id="run" class="btn">Run</button>
+          <button type="button" id="throw" class="btn primary">Kast snøball</button>
+          <button type="button" id="run" class="btn">Løp</button>
         </div>
       </section>
 
       <div id="victory" class="victory" hidden>
         <div class="victory-card">
-          <p class="eyebrow">Night cleared</p>
-          <h2>The village is safe</h2>
-          <p>Every present is back in the sack.</p>
-          <button type="button" id="again" class="btn primary">Play again</button>
+          <p class="eyebrow">Stien er ryddet</p>
+          <h2>Hyttene er trygge</h2>
+          <p>Alle pakkene er tilbake i sekken.</p>
+          <button type="button" id="again" class="btn primary">Spill igjen</button>
         </div>
       </div>
     </main>

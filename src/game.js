@@ -1,9 +1,10 @@
 import { createBattle, elfAttack, playerAttack, runAway } from "./battle.js";
 import { createElves, createSanta, drawElf, drawSanta } from "./entities.js";
-import { COLS, ROWS, TILE, drawWorld, isBlocked, parseMap } from "./map.js";
+import { COLS, ROWS, TILE, drawFind, drawWorld, isBlocked, parseMap } from "./map.js";
 
-const VIEW_COLS = 10;
-const VIEW_ROWS = 6;
+const VIEW_COLS = 14;
+const VIEW_ROWS = 8;
+const GIFT_HEAL = 8;
 const VIEW_W = VIEW_COLS * TILE;
 const VIEW_H = VIEW_ROWS * TILE;
 const DIRS = {
@@ -38,6 +39,7 @@ export function createGame(canvas, ui) {
     game.start = parsed.start;
     game.santa = createSanta(parsed.start);
     game.elves = createElves(parsed.elves);
+    game.gifts = parsed.gifts.map((gift) => ({ ...gift, taken: false }));
     game.presents = 0;
     game.mode = "explore";
     game.battle = null;
@@ -56,6 +58,7 @@ export function createGame(canvas, ui) {
   function clearTimers() {
     for (const id of game.timers) clearTimeout(id);
     game.timers = [];
+    clearTimeout(game.noteTimer);
   }
 
   function currentDir() {
@@ -90,6 +93,7 @@ export function createGame(canvas, ui) {
     game.mode = "battle";
     game.queuedDir = null;
     game.battle = createBattle(elf, fromTile);
+    hideNote();
     syncUi();
     ui.battle.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
   }
@@ -158,8 +162,46 @@ export function createGame(canvas, ui) {
   function restart() {
     clearTimers();
     makeWorld();
+    hideNote();
     game.inputLock = performance.now() + 220;
     syncUi();
+  }
+
+  function takeGiftAt(x, y) {
+    const gift = game.gifts.find((item) => !item.taken && item.x === x && item.y === y);
+    if (!gift) return;
+    gift.taken = true;
+    const santa = game.santa;
+    const before = santa.hp;
+    santa.hp = Math.min(santa.maxHp, santa.hp + GIFT_HEAL);
+    const gained = santa.hp - before;
+    const item = gift.kind === "invoice" ? "En faktura" : "Et rødt T";
+    showNote(
+      gained > 0
+        ? `${item} i snøen. Nissen får tilbake ${gained} helse.`
+        : `${item} i snøen, lagt i sekken.`,
+    );
+    syncUi();
+  }
+
+  function showNote(text) {
+    clearTimeout(game.noteTimer);
+    ui.note.hidden = false;
+    ui.note.textContent = text;
+    game.noteTimer = setTimeout(() => {
+      ui.note.hidden = true;
+    }, 2400);
+  }
+
+  function hideNote() {
+    clearTimeout(game.noteTimer);
+    ui.note.hidden = true;
+  }
+
+  function foundText(kind) {
+    const items = game.gifts.filter((item) => item.kind === kind);
+    const taken = items.filter((item) => item.taken).length;
+    return `${taken}/${items.length}`;
   }
 
   function pct(hp, max) {
@@ -170,6 +212,8 @@ export function createGame(canvas, ui) {
     const santa = game.santa;
     const total = game.elves.length;
     ui.presents.textContent = `${game.presents}/${total}`;
+    ui.invoices.textContent = foundText("invoice");
+    ui.marks.textContent = foundText("mark");
     ui.santaHp.textContent = `${santa.hp}/${santa.maxHp}`;
     ui.santaBar.style.width = pct(santa.hp, santa.maxHp);
     ui.battle.hidden = game.mode !== "battle";
@@ -212,6 +256,7 @@ export function createGame(canvas, ui) {
         const { encounter, fromX, fromY } = move;
         game.move = null;
         if (encounter) beginBattle(encounter, { x: fromX, y: fromY });
+        else takeGiftAt(move.toX, move.toY);
       }
     }
 
@@ -247,6 +292,10 @@ export function createGame(canvas, ui) {
     ctx.clearRect(0, 0, VIEW_W, VIEW_H);
     const cam = camera();
     const actors = [];
+    for (const gift of game.gifts) {
+      if (gift.taken) continue;
+      actors.push({ y: gift.y, draw: () => drawFind(ctx, gift.x, gift.y, gift.kind, now) });
+    }
     for (const elf of game.elves) {
       if (!elf.alive) continue;
       const pos =
@@ -345,7 +394,7 @@ function clamp(value, min, max) {
 
 function createFlakes() {
   const flakes = [];
-  for (let i = 0; i < 46; i += 1) {
+  for (let i = 0; i < 70; i += 1) {
     flakes.push({
       x: Math.random() * VIEW_W,
       y: Math.random() * VIEW_H,

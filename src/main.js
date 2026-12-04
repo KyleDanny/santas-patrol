@@ -3,6 +3,9 @@ import { createGame } from "./game.js";
 const canvas = document.querySelector("#world");
 const ui = {
   presents: document.querySelector("#presents"),
+  invoices: document.querySelector("#invoices"),
+  marks: document.querySelector("#marks"),
+  note: document.querySelector("#note"),
   santaHp: document.querySelector("#santa-hp"),
   santaBar: document.querySelector("#santa-bar"),
   battle: document.querySelector("#battle"),

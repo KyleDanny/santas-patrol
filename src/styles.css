@@ -2,14 +2,14 @@
   color-scheme: dark;
   --ink: #f4f7fb;
   --muted: #b7c6d6;
-  --night: #09131f;
-  --card: #12283d;
-  --card-edge: #1e4668;
+  --night: #10211a;
+  --card: #173026;
+  --card-edge: #2d5a40;
   --snow: #e7f3fb;
-  --red: #d7263d;
-  --red-deep: #a61d30;
-  --gold: #e6c15a;
-  --bar-track: #1a3348;
+  --red: #d82d20;
+  --red-deep: #9d2118;
+  --gold: #80bff2;
+  --bar-track: #1c3330;
 }
 
 * {
@@ -22,18 +22,17 @@ body {
   color: var(--ink);
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   background:
-    radial-gradient(circle at 82% 10%, #f6f1dc 0 2px, transparent 3px),
-    radial-gradient(circle at 82% 10%, rgba(246, 236, 196, 0.28), transparent 16%),
-    radial-gradient(circle at 12% -10%, #1d4c7a, transparent 42%),
+    radial-gradient(circle at 88% 8%, rgba(216, 45, 32, 0.28), transparent 18%),
+    radial-gradient(circle at 8% -10%, #1d4a34, transparent 42%),
     var(--night);
 }
 
 .game {
   position: relative;
-  width: min(560px, calc(100% - 24px));
+  width: min(960px, calc(100% - 24px));
   margin: 16px auto 24px;
   padding: 16px 16px 14px;
-  background: linear-gradient(180deg, rgba(18, 44, 68, 0.96), rgba(12, 28, 44, 0.96));
+  background: linear-gradient(180deg, rgba(24, 52, 40, 0.96), rgba(14, 32, 26, 0.96));
   border: 1px solid var(--card-edge);
   border-radius: 22px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
@@ -45,6 +44,18 @@ body {
   font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
   font-weight: 600;
   letter-spacing: 0.01em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mark {
+  width: 58px;
+  height: 58px;
+  flex: none;
 }
 
 .top h1 {
@@ -83,7 +94,7 @@ canvas {
   height: auto;
   background: #c5d7e6;
   border-radius: 14px;
-  border: 3px solid #18344c;
+  border: 3px solid #1d3b2e;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
@@ -92,7 +103,9 @@ canvas {
   top: 10px;
   left: 10px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  max-width: calc(100% - 20px);
   pointer-events: none;
 }
 
@@ -101,7 +114,7 @@ canvas {
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
-  background: rgba(9, 22, 36, 0.82);
+  background: rgba(16, 32, 26, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
   font-size: 0.85rem;
@@ -135,11 +148,31 @@ canvas {
   background: linear-gradient(90deg, #2f8f4a, #b6d36a);
 }
 
+.note {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: calc(100% - 24px);
+  padding: 8px 14px;
+  background: rgba(16, 32, 26, 0.9);
+  border: 1px solid rgba(128, 191, 242, 0.45);
+  border-radius: 999px;
+  color: var(--snow);
+  font-size: 0.92rem;
+  pointer-events: none;
+}
+
+.note[hidden] {
+  display: none;
+}
+
 .panel {
   margin-top: 10px;
   padding: 12px;
-  background: rgba(8, 20, 32, 0.72);
-  border: 1px solid rgba(126, 168, 204, 0.28);
+  background: rgba(10, 24, 18, 0.78);
+  border: 1px solid rgba(128, 191, 242, 0.28);
   border-radius: 16px;
 }
 
@@ -184,7 +217,7 @@ canvas {
   padding: 10px 16px;
   font: inherit;
   color: var(--ink);
-  background: #244864;
+  background: #24523c;
   cursor: pointer;
 }
 
@@ -248,7 +281,7 @@ canvas {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .game {
     margin: 12px auto 24px;
     padding: 16px;
