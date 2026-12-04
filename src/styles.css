@@ -49,13 +49,22 @@ body {
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand > div {
+  min-width: 0;
 }
 
 .mark {
-  width: 58px;
-  height: 58px;
-  flex: none;
+  display: block;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  max-width: 52px;
+  max-height: 52px;
+  flex: 0 0 52px;
 }
 
 .top h1 {

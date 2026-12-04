@@ -2,24 +2,24 @@
 // # cabin wall  D cabin door  S start  E elf  I invoice  t loose T-mark
 export const MAP_ROWS = [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "T......I.................B.T",
+  "T........................B.T",
   "T..###.........S........BB.T",
-  "T..#D#..................BB.T",
+  "T..#D#......I......t....BB.T",
   "T..###....==========.......T",
   "T....E....==========..M....T",
-  "T..t......==========.......T",
-  "T.........==========....E..T",
-  "T....BBB..==========.......T",
-  "T....BBB..==========..I....T",
   "T.........==========.......T",
+  "T.........====I=====....E..T",
+  "T....BBB..==========.......T",
+  "T....BBB..==========.......T",
+  "T.........======t===.......T",
   "T..M...E..==========..###..T",
   "T.........==========..#D#..T",
-  "T....t....==========..###..T",
-  "T.........==========.......T",
+  "T.........==========..###..T",
+  "T.........===I======.......T",
   "T..TTT.......E.............T",
-  "T..TTT.............E..I....T",
-  "T.........=====............T",
-  "T..t......=====....###.....T",
+  "T..TTT.............E.......T",
+  "T.........==t==............T",
+  "T.........=====....###.....T",
   "T.........=====....#D#.....T",
   "T..............E...###.....T",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -113,14 +113,17 @@ function drawInvoice(ctx, left, top, bob) {
   ctx.rotate(-0.18);
   ctx.fillStyle = "rgba(20, 40, 50, 0.22)";
   ctx.fillRect(-7, -4, 20, 16);
-  ctx.fillStyle = "#f7f4ee";
-  ctx.fillRect(-12, -13, 24, 20);
+  ctx.fillStyle = "#fffdf8";
+  ctx.strokeStyle = "#3e1010";
+  ctx.lineWidth = 1.5;
+  ctx.fillRect(-13, -14, 26, 22);
+  ctx.strokeRect(-13, -14, 26, 22);
   ctx.fillStyle = DNT_RED;
-  ctx.fillRect(-12, -13, 24, 5);
-  ctx.fillStyle = "#7d92a0";
-  ctx.fillRect(-8, -5, 15, 1.5);
-  ctx.fillRect(-8, -1.5, 11, 1.5);
-  ctx.fillRect(-8, 2, 13, 1.5);
+  ctx.fillRect(-13, -14, 26, 6);
+  ctx.fillStyle = "#5d7382";
+  ctx.fillRect(-9, -5, 16, 1.6);
+  ctx.fillRect(-9, -1.2, 12, 1.6);
+  ctx.fillRect(-9, 2.6, 14, 1.6);
   ctx.restore();
 }
 
@@ -129,7 +132,7 @@ function drawLooseT(ctx, left, top, bob) {
   ctx.beginPath();
   ctx.ellipse(left + 24, top + 36, 9, 3.2, 0, 0, Math.PI * 2);
   ctx.fill();
-  drawRedT(ctx, left + 24, top + 14 + bob, 16);
+  drawRedT(ctx, left + 24, top + 12 + bob, 20);
 }
 
 function drawGround(ctx, tile, x, y, now) {
